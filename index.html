@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cartões de Natal · IDM Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{--navy:#0A1630;--navy2:#0F2147;--gold:#C9A24D;--gold2:#E9D29A}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(160deg,#050B1A,#0A1630 50%,#0F2147);color:#E8EAF2;min-height:100vh}
+header{text-align:center;padding:34px 18px 10px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margin:0;background:linear-gradient(135deg,#F3E2B3,#C9A24D 45%,#86672C);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#b9c0d4;margin:10px auto 0;max-width:640px;line-height:1.5}
+.passo{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;margin-right:8px}
+main{max-width:1200px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:'Playfair Display',serif;font-weight:500;color:var(--gold2);font-size:24px;margin:34px 0 16px;display:flex;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.04);border:2px solid rgba(201,162,77,.25);border-radius:14px;padding:12px;cursor:pointer;transition:.25s;position:relative}
+.card:hover{border-color:rgba(201,162,77,.6);transform:translateY(-3px)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,77,.25),0 20px 40px -15px rgba(201,162,77,.5)}
+.card canvas{width:100%;height:auto;display:block;border-radius:8px}
+.card .nome{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:600}
+.card .tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:rgba(201,162,77,.15);color:var(--gold2)}
+.card.sel .tag{background:var(--gold);color:var(--navy)}
+.box{background:rgba(255,255,255,.04);border:1px solid rgba(201,162,77,.25);border-radius:14px;padding:22px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.linha{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--gold2);margin-bottom:6px;font-weight:600}
+input,textarea,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(201,162,77,.35);background:#081226;color:#fff;font:inherit;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,77,.2)}
+textarea{min-height:170px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+button{font:inherit;font-weight:600;font-size:16px;border:0;border-radius:10px;padding:13px 22px;cursor:pointer}
+.b1{background:linear-gradient(135deg,#E9D29A,#C9A24D 50%,#A9843A);color:var(--navy)}
+.b2{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.b3{background:#25D366;color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.preview{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:26px;align-items:start}
+@media(max-width:800px){.preview{grid-template-columns:1fr}}
+#grande{width:100%;border-radius:10px;box-shadow:0 20px 50px -20px #000}
+.dica{font-size:14px;color:#9aa3bb;line-height:1.5;margin-top:8px}
+.status{margin-top:14px;color:var(--gold2);font-weight:600;min-height:22px}
+.abas{display:flex;gap:8px;margin-bottom:18px}
+.aba{background:transparent;border:1px solid rgba(201,162,77,.35);color:#b9c0d4;padding:10px 16px}
+.aba.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.oculto{display:none}
+footer{text-align:center;color:#6f7893;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cartões de Natal · IDM Consultoria</h1>
+  <p>Escolha o cartão, coloque a empresa e o responsável, e o cartão sai pronto com o nome. Dá para gerar um por um ou todos de uma vez.</p>
+</header>
+<main>
+  <h2><span class="passo">1</span>Escolha o cartão</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2><span class="passo">2</span>Coloque o nome do cliente</h2>
+  <div class="box">
+    <div class="abas">
+      <button class="aba on" data-aba="um">Um cliente</button>
+      <button class="aba" data-aba="lista">Vários clientes (lista)</button>
+    </div>
+
+    <div id="aba-um" class="preview">
+      <canvas id="grande" width="2160" height="2700"></canvas>
+      <div>
+        <div class="linha">
+          <div><label for="empresa">Nome da empresa</label><input id="empresa" placeholder="Ex.: Metalúrgica Silva Ltda." autocomplete="off"></div>
+          <div><label for="resp">Nome do responsável</label><input id="resp" placeholder="Ex.: Sr. João da Silva" autocomplete="off"></div>
+        </div>
+        <p class="dica">O cartão ao lado muda enquanto você digita. Se deixar os dois em branco, sai o cartão sem nome (geral).</p>
+        <div class="btns">
+          <button class="b1" id="baixar">⬇ Baixar este cartão</button>
+          <button class="b3" id="whats">Enviar pelo WhatsApp</button>
+        </div>
+        <div class="status" id="st1"></div>
+      </div>
+    </div>
+
+    <div id="aba-lista" class="oculto">
+      <label for="lista">Um cliente por linha: <b>Empresa ; Responsável</b></label>
+      <textarea id="lista" placeholder="Metalúrgica Silva Ltda. ; Sr. João da Silva&#10;Padaria Pão Quente ; Dona Maria Souza&#10;Construtora Alfa ; Eng. Carlos Lima"></textarea>
+      <p class="dica">Pode copiar duas colunas do Excel (Empresa e Responsável) e colar aqui direto. Todos saem no cartão escolhido no passo 1, num arquivo .zip com um cartão para cada cliente.</p>
+      <div class="btns"><button class="b1" id="gerarTodos">⬇ Gerar todos (.zip)</button></div>
+      <div class="status" id="st2"></div>
+    </div>
+  </div>
+</main>
+<footer>IDM Consultoria · Visão estratégica para novos patamares</footer>
+
+<script>
+// Cada cartão: fundo pronto + faixa livre (em px do cartão 1080x1350) onde entra a dedicatória.
+const CARTOES = [
+  {id:1, nome:'Visão de Águia', fundo:'fundos/cartao1.jpg', centro:1104, cor:{rotulo:'#D9B86A', nome:'#F3E2B3', empresa:'#E8EAF2', linha:'rgba(201,162,77,.55)'}},
+  {id:2, nome:'Renovação',      fundo:'fundos/cartao2.jpg', centro:1108, cor:{rotulo:'#A9843A', nome:'#0A1630', empresa:'#16305F', linha:'rgba(169,132,58,.6)'}},
+  {id:3, nome:'Gratidão',       fundo:'fundos/cartao3.jpg', centro:1107, cor:{rotulo:'#D9B86A', nome:'#F3E2B3', empresa:'#E8EAF2', linha:'rgba(201,162,77,.55)'}},
+];
+const W=2160, H=2700, S=2; // escala 2x
+let escolhido = 0;
+const imgs = {};
+
+function carregar(src){return new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=erro;i.src=src;});}
+
+function caber(ctx, texto, fonte, tamanho, maxL){
+  let t=tamanho; ctx.font=fonte.replace('{t}',t);
+  while(ctx.measureText(texto).width>maxL && t>14*S){t-=2; ctx.font=fonte.replace('{t}',t);}
+  return t;
+}
+function espacado(ctx, texto, x, y, esp){ // texto com espaço entre letras, centralizado
+  const letras=[...texto]; const larg=letras.reduce((s,c)=>s+ctx.measureText(c).width,0)+esp*(letras.length-1);
+  let cx=x-larg/2; ctx.textAlign='left';
+  for(const c of letras){ctx.fillText(c,cx,y); cx+=ctx.measureText(c).width+esp;}
+  ctx.textAlign='center'; return larg;
+}
+
+function desenhar(canvas, c, empresa, resp){
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(imgs[c.id],0,0,W,H);
+  empresa=(empresa||'').trim(); resp=(resp||'').trim();
+  if(!empresa && !resp) return;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  const cx=W/2, cy=c.centro*S, maxL=860*S;
+  // monta as linhas: principal (responsável, ou empresa se não houver responsável) e secundária
+  const principal = resp || empresa;
+  const secundaria = resp ? empresa : '';
+  const yRot = secundaria ? cy-62*S : cy-42*S;
+  const yNome = secundaria ? cy-6*S : cy+12*S;
+  const yEmp = cy+52*S;
+  // rótulo com linhas finas dos lados
+  ctx.fillStyle=c.cor.rotulo; ctx.font=`400 ${17*S}px Inter`;
+  const lr=espacado(ctx,'ESPECIALMENTE PARA',cx,yRot,6*S);
+  ctx.strokeStyle=c.cor.linha; ctx.lineWidth=1.5*S;
+  ctx.beginPath(); ctx.moveTo(cx-lr/2-22*S,yRot); ctx.lineTo(cx-lr/2-82*S,yRot); ctx.moveTo(cx+lr/2+22*S,yRot); ctx.lineTo(cx+lr/2+82*S,yRot); ctx.stroke();
+  // nome principal
+  ctx.fillStyle=c.cor.nome;
+  caber(ctx,principal,`italic 500 {t}px "Playfair Display"`,50*S,maxL);
+  ctx.fillText(principal,cx,yNome);
+  // empresa
+  if(secundaria){
+    ctx.fillStyle=c.cor.empresa; ctx.globalAlpha=.85;
+    const txt=secundaria.toUpperCase();
+    let t=22*S; ctx.font=`600 ${t}px Inter`;
+    const esp=()=>[...txt].reduce((s,ch)=>s+ctx.measureText(ch).width,0)+3*S*(txt.length-1);
+    while(esp()>maxL && t>12*S){t-=2; ctx.font=`600 ${t}px Inter`;}
+    espacado(ctx,txt,cx,yEmp,3*S);
+    ctx.globalAlpha=1;
+  }
+}
+
+function nomeArquivo(empresa,resp){
+  const base=[empresa,resp].filter(Boolean).join(' - ')||'Geral';
+  return ('Natal IDM - '+base).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.jpg';
+}
+function paraBlob(canvas){return new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.93));}
+function baixarBlob(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+
+const $=id=>document.getElementById(id);
+function atualizarGrande(){desenhar($('grande'),CARTOES[escolhido],$('empresa').value,$('resp').value);}
+function selecionar(i){
+  escolhido=i;
+  document.querySelectorAll('.card').forEach((el,k)=>{el.classList.toggle('sel',k===i); el.querySelector('.tag').textContent=k===i?'✓ Escolhido':'Escolher';});
+  atualizarGrande();
+}
+
+async function iniciar(){
+  await Promise.all([
+    document.fonts.load(`italic 500 50px "Playfair Display"`),
+    document.fonts.load(`600 22px Inter`), document.fonts.load(`400 17px Inter`)
+  ]).catch(()=>{});
+  await Promise.all(CARTOES.map(async c=>imgs[c.id]=await carregar(c.fundo)));
+  const box=$('cards');
+  CARTOES.forEach((c,i)=>{
+    const d=document.createElement('div'); d.className='card';
+    d.innerHTML=`<canvas width="${W}" height="${H}"></canvas><div class="nome"><span>${c.id}. ${c.nome}</span><span class="tag">Escolher</span></div>`;
+    d.onclick=()=>{selecionar(i); $('empresa').focus({preventScroll:true});};
+    box.appendChild(d); desenhar(d.querySelector('canvas'),c,'','');
+  });
+  selecionar(0);
+}
+
+$('empresa').oninput=$('resp').oninput=atualizarGrande;
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x===b));
+  $('aba-um').classList.toggle('oculto',b.dataset.aba!=='um');
+  $('aba-lista').classList.toggle('oculto',b.dataset.aba!=='lista');
+});
+
+$('baixar').onclick=async()=>{
+  atualizarGrande();
+  baixarBlob(await paraBlob($('grande')),nomeArquivo($('empresa').value.trim(),$('resp').value.trim()));
+  $('st1').textContent='Cartão baixado ✓';
+};
+
+$('whats').onclick=async()=>{
+  atualizarGrande();
+  const nome=nomeArquivo($('empresa').value.trim(),$('resp').value.trim());
+  const blob=await paraBlob($('grande'));
+  const arq=new File([blob],nome,{type:'image/jpeg'});
+  if(navigator.canShare && navigator.canShare({files:[arq]})){
+    try{await navigator.share({files:[arq],title:'Feliz Natal · IDM Consultoria'});}catch(e){}
+  }else{
+    baixarBlob(blob,nome);
+    $('st1').textContent='Neste computador o envio direto não funciona: o cartão foi baixado, é só anexar no WhatsApp. No celular, o botão abre o WhatsApp direto.';
+  }
+};
+
+function lerLista(texto){
+  return texto.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split(/\t|;/).map(x=>x.trim());
+    return {empresa:p[0]||'', resp:p.slice(1).join(' ').trim()};
+  }).filter(x=>x.empresa||x.resp);
+}
+
+$('gerarTodos').onclick=async()=>{
+  const lista=lerLista($('lista').value);
+  if(!lista.length){$('st2').textContent='Coloque pelo menos um cliente na lista.';return;}
+  const btn=$('gerarTodos'); btn.disabled=true;
+  const zip=new JSZip(); const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const usados={};
+  for(let i=0;i<lista.length;i++){
+    $('st2').textContent=`Gerando ${i+1} de ${lista.length}…`;
+    const {empresa,resp}=lista[i];
+    desenhar(cv,CARTOES[escolhido],empresa,resp);
+    let n=nomeArquivo(empresa,resp); if(usados[n]){usados[n]++; n=n.replace(/\.jpg$/,` (${usados[n]}).jpg`);} else usados[n]=1;
+    zip.file(n,await paraBlob(cv));
+    await new Promise(r=>setTimeout(r,0));
+  }
+  $('st2').textContent='Compactando…';
+  const blob=await zip.generateAsync({type:'blob'});
+  baixarBlob(blob,`Cartoes Natal IDM - ${CARTOES[escolhido].nome} (${lista.length}).zip`);
+  $('st2').textContent=`Pronto! ${lista.length} cartões no arquivo .zip ✓`;
+  btn.disabled=false;
+};
+
+iniciar();
+</script>
+</body>
+</html>
