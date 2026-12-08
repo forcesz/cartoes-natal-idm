@@ -55,13 +55,12 @@ footer{text-align:center;color:#6f7893;font-size:13px;padding:20px}
 <body>
 <header>
   <h1>Cartões de Natal · IDM Consultoria</h1>
-  <p>Escolha o cartão, coloque a empresa e o responsável, e o cartão sai pronto com o nome. Dá para gerar um por um ou todos de uma vez.</p>
+  <p>Coloque a empresa e o responsável, e o cartão sai pronto com o nome. Dá para gerar um por um ou todos de uma vez.</p>
 </header>
 <main>
-  <h2><span class="passo">1</span>Escolha o cartão</h2>
-  <div class="cards" id="cards"></div>
+  <div class="cards oculto" id="cards"></div>
 
-  <h2><span class="passo">2</span>Coloque o nome do cliente</h2>
+  <h2><span class="passo">1</span>Coloque o nome do cliente</h2>
   <div class="box">
     <div class="abas">
       <button class="aba on" data-aba="um">Um cliente</button>
@@ -87,7 +86,7 @@ footer{text-align:center;color:#6f7893;font-size:13px;padding:20px}
     <div id="aba-lista" class="oculto">
       <label for="lista">Um cliente por linha: <b>Empresa ; Responsável</b></label>
       <textarea id="lista" placeholder="Metalúrgica Silva Ltda. ; Sr. João da Silva&#10;Padaria Pão Quente ; Dona Maria Souza&#10;Construtora Alfa ; Eng. Carlos Lima"></textarea>
-      <p class="dica">Pode copiar duas colunas do Excel (Empresa e Responsável) e colar aqui direto. Todos saem no cartão escolhido no passo 1, num arquivo .zip com um cartão para cada cliente.</p>
+      <p class="dica">Pode copiar duas colunas do Excel (Empresa e Responsável) e colar aqui direto. Todos saem num arquivo .zip com um cartão para cada cliente.</p>
       <div class="btns"><button class="b1" id="gerarTodos">⬇ Gerar todos (.zip)</button></div>
       <div class="status" id="st2"></div>
     </div>
@@ -98,9 +97,7 @@ footer{text-align:center;color:#6f7893;font-size:13px;padding:20px}
 <script>
 // Cada cartão: fundo pronto + faixa livre (em px do cartão 1080x1350) onde entra a dedicatória.
 const CARTOES = [
-  {id:1, nome:'Visão de Águia', fundo:'fundos/cartao1.jpg', centro:1104, cor:{rotulo:'#D9B86A', nome:'#F3E2B3', empresa:'#E8EAF2', linha:'rgba(201,162,77,.55)'}},
-  {id:2, nome:'Renovação',      fundo:'fundos/cartao2.jpg', centro:1108, cor:{rotulo:'#A9843A', nome:'#0A1630', empresa:'#16305F', linha:'rgba(169,132,58,.6)'}},
-  {id:3, nome:'Gratidão',       fundo:'fundos/cartao3.jpg', centro:1107, cor:{rotulo:'#D9B86A', nome:'#F3E2B3', empresa:'#E8EAF2', linha:'rgba(201,162,77,.55)'}},
+  {id:3, nome:'Novos Voos', fundo:'fundos/cartao3.jpg', centro:1107, cor:{rotulo:'#D9B86A', nome:'#F3E2B3', empresa:'#E8EAF2', linha:'rgba(201,162,77,.55)'}},
 ];
 const W=2160, H=2700, S=2; // escala 2x
 let escolhido = 0;
